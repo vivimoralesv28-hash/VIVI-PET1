@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Untitled</title>
+    <link rel="stylesheet" href="./style.css">
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vivi Pet | Boutique Veterinary & Spa</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Montserrat:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* --- VARIABLES Y RESET --- */
+        :root {
+            --pastel-pink: #ffd1dc;
+            --soft-blue: #f0f4ff;
+            --dark-text: #4a4a4a;
+            --accent-color: #ffd1dc;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Montserrat', sans-serif; color: var(--dark-text); line-height: 1.6; overflow-x: hidden; }
+
+        /* --- NAVEGACIÓN SPA --- */
+        .full-section {
+            display: none;
+            animation: fadeIn 0.8s ease-out;
+            min-height: 80vh;
+        }
+        .full-section.active { display: block; }
+        
+        @keyframes fadeIn { 
+            from { opacity: 0; transform: translateY(20px); } 
+            to { opacity: 1; transform: translateY(0); } 
+        }
+
+        /* --- NAVBAR --- */
+        .navbar {
+            background: white;
+            padding: 1rem 5%;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.05);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .nav-container { display: flex; width: 100%; justify-content: space-between; align-items: center; max-width: 1400px; margin: 0 auto; }
+        .brand-identity { display: flex; align-items: center; gap: 15px; }
+        .vp-symbol { background: var(--pastel-pink); color: white; padding: 8px; border-radius: 8px; font-weight: bold; }
+        .vivi-brand { font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; font-weight: 700; display: block; }
+        .vp-text small { font-size: 0.6rem; letter-spacing: 1px; color: #999; }
+        
+        .nav-links { display: flex; list-style: none; gap: 2rem; }
+        .nav-links li a { text-decoration: none; color: var(--dark-text); font-weight: 500; font-size: 0.9rem; cursor: pointer; transition: 0.3s; }
+        .nav-links li a:hover { color: var(--pastel-pink); }
+        .nav-cta { background: var(--pastel-pink); color: white; padding: 10px 20px; border-radius: 50px; text-decoration: none; font-size: 0.8rem; font-weight: 700; transition: 0.3s; }
+        .nav-cta:hover { transform: scale(1.05); background: #ffb1c1; }
+
+        /* --- SECCIÓN HOME (HERO) --- */
+        #home {
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.4)), 
+                        url('https://images.unsplash.com/photo-1628009368231-7bb7cfcb0def?auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            min-height: 100vh;
+            display: none; 
+            align-items: center;
+            justify-content: center;
+            padding: 120px 20px;
+        }
+        #home.active { display: flex; }
+
+        .home-container { max-width: 1200px; width: 100%; text-align: center; color: white; }
+        .badge-pastel { background: rgba(255, 255, 255, 0.2); padding: 5px 15px; border-radius: 50px; font-size: 0.7rem; font-weight: 700; }
+        .hero-main-text h1 { font-size: clamp(2.5rem, 6vw, 4.5rem); font-family: 'Cormorant Garamond', serif; margin: 1.5rem 0; line-height: 1.1; }
+        .btn-main { background: var(--pastel-pink); border: none; padding: 15px 35px; color: white; border-radius: 50px; font-weight: 700; cursor: pointer; margin: 10px; transition: 0.3s; }
+        .btn-soft { background: rgba(255,255,255,0.1); border: 1px solid white; padding: 15px 35px; color: white; border-radius: 50px; font-weight: 700; cursor: pointer; margin: 10px; transition: 0.3s; backdrop-filter: blur(5px); }
+        .btn-main:hover, .btn-soft:hover { transform: translateY(-3px); box-shadow: 0 10px 20px rgba(0,0,0,0.2); }
+
+        .pillars-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.5rem; margin-top: 4rem; }
+        .pillar-card { background: rgba(255, 255, 255, 0.1); backdrop-filter: blur(12px); padding: 2rem; border-radius: 20px; border: 1px solid rgba(255, 255, 255, 0.2); transition: 0.3s; }
+        .pillar-card:hover { transform: translateY(-10px); border-color: var(--pastel-pink); }
+        .pillar-card i { font-size: 2rem; color: var(--pastel-pink); margin-bottom: 1rem; }
+
+        /* --- SERVICIOS --- */
+        .services-section { padding: 100px 5%; background: #fff; }
+        .section-intro { text-align: center; margin-bottom: 4rem; }
+        .section-intro h2 { font-family: 'Cormorant Garamond', serif; font-size: 3rem; color: #333; }
+        .services-master-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem; max-width: 1200px; margin: 0 auto; }
+        .s-card { padding: 3rem 2rem; border-radius: 25px; background: #f9f9f9; transition: 0.4s; border: 1px solid #eee; text-align: center; }
+        .s-card:hover { background: white; box-shadow: 0 20px 40px rgba(0,0,0,0.05); transform: translateY(-5px); border-color: var(--pastel-pink); }
+        .s-card i { font-size: 2.5rem; color: var(--pastel-pink); margin-bottom: 1.5rem; }
+        .s-card h4 { margin-bottom: 1rem; font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; }
+
+        /* --- GALERÍA --- */
+        .gallery-section { padding: 100px 5%; background: var(--soft-blue); }
+        .gallery-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 15px; max-width: 1200px; margin: 0 auto; }
+        .g-item { height: 300px; border-radius: 20px; overflow: hidden; position: relative; }
+        .g-item img { width: 100%; height: 100%; object-fit: cover; transition: 0.6s; }
+        .g-item:hover img { transform: scale(1.1); }
+
+        /* --- TRAYECTORIA --- */
+        .trayectoria-visual { background: radial-gradient(circle at top right, #fff5f7 0%, #ffffff 100%); padding: 120px 20px; position: relative; }
+        .about-container { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 4rem; align-items: center; max-width: 1100px; margin: 0 auto; }
+        .about-img-frame { position: relative; padding: 20px; z-index: 1; }
+        .about-img-frame img { width: 100%; border-radius: 30px; border: 8px solid white; box-shadow: 20px 20px 60px rgba(0,0,0,0.1); position: relative; z-index: 2; }
+        .about-img-frame::before { content: ''; position: absolute; top: 0; left: 0; width: 80%; height: 80%; background: var(--pastel-pink); border-radius: 30px; z-index: -1; }
+        .about-img-frame::after { content: 'EXCELENCIA'; position: absolute; bottom: -20px; right: -20px; font-weight: 900; font-size: clamp(2rem, 5vw, 4rem); color: rgba(255, 209, 220, 0.3); z-index: 1; }
+        .subtitle-line { width: 60px; height: 3px; background: var(--pastel-pink); margin: 20px 0; }
+        .about-text h2 { font-family: 'Cormorant Garamond', serif; font-size: 3.5rem; color: #4a4a4a; }
+
+        /* --- CONTACTO --- */
+        .contact-pastel { padding: 100px 5%; background: white; }
+        .contact-layout { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 4rem; max-width: 1200px; margin: 0 auto; }
+        .urgent-card-pastel { background: var(--soft-blue); padding: 2rem; border-radius: 20px; display: flex; align-items: center; gap: 20px; margin: 2rem 0; }
+        .urgent-card-pastel i { font-size: 2rem; color: #ff6b6b; }
+        .contact-form-panel-pastel { background: #fefefe; padding: 3rem; border-radius: 30px; box-shadow: 0 10px 50px rgba(0,0,0,0.05); }
+        .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+        input, textarea { width: 100%; padding: 15px; margin-bottom: 15px; border: 1px solid #eee; border-radius: 10px; font-family: inherit; }
+        .btn-send-pastel { width: 100%; background: var(--dark-text); color: white; border: none; padding: 15px; border-radius: 10px; font-weight: 700; cursor: pointer; transition: 0.3s; }
+        .btn-send-pastel:hover { background: var(--pastel-pink); }
+
+        /* --- FOOTER --- */
+        .footer-pastel { background: #fafafa; padding: 80px 5% 30px; border-top: 1px solid #eee; }
+        .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 3rem; max-width: 1200px; margin: 0 auto; }
+        .f-col h4 { margin-bottom: 1.5rem; font-size: 0.9rem; letter-spacing: 2px; color: #333; }
+        .f-col a { display: block; text-decoration: none; color: #888; margin-bottom: 12px; font-size: 0.9rem; cursor: pointer; transition: 0.3s; }
+        .f-col a:hover { color: var(--pastel-pink); padding-left: 5px; }
+        .f-col i { margin-right: 10px; width: 20px; text-align: center; color: var(--pastel-pink); }
+        .f-bottom { text-align: center; margin-top: 50px; padding-top: 30px; border-top: 1px solid #eee; font-size: 0.8rem; color: #bbb; letter-spacing: 1px; }
+
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .about-container { text-align: center; }
+            .subtitle-line { margin: 20px auto; }
+            .form-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="brand-identity">
+                <div class="vp-symbol">VP</div>
+                <div class="vp-text">
+                    <span class="vivi-brand">Vivi Pet</span>
+                    <small>EST. 2026 | BY VIVIANA MORALES</small>
+                </div>
+            </div>
+            <ul class="nav-links">
+                <li><a onclick="showSection('home')">Inicio</a></li>
+                <li><a onclick="showSection('servicios')">Servicios</a></li>
+                <li><a onclick="showSection('galeria')">Galería</a></li>
+                <li><a onclick="showSection('biografia')">Trayectoria</a></li>
+                <li><a onclick="showSection('contacto')">Contacto</a></li>
+            </ul>
+            <a href="https://www.instagram.com/vivi_move28?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" target="_blank" class="nav-cta">SOLICITAR TURNO</a>
+        </div>
+    </nav>
+
+    <main>
+        <section id="home" class="full-section active">
+            <div class="home-container">
+                <div class="hero-main-text">
+                    <span class="badge-pastel" style="letter-spacing: 4px; margin-bottom: 1rem; display: inline-block;">BOUTIQUE VETERINARIA</span>
+                    <h1>Excelencia Veterinaria con <br><span style="color: #ffd1dc;">Alma de Boutique.</span></h1>
+                    <p>Bajo la dirección estratégica de la <strong>Sra. Viviana Morales</strong>, fusionamos tecnología médica avanzada con un entorno de paz absoluta.</p>
+                    <div class="hero-btns" style="margin-top: 2.5rem;">
+                        <button class="btn-main" onclick="showSection('servicios')">Explorar Servicios</button>
+                        <button class="btn-soft" onclick="showSection('biografia')">Conoce nuestra Ética</button>
+                    </div>
+                </div>
+                <div class="pillars-grid">
+                    <div class="pillar-card"><i class="fas fa-hand-holding-heart"></i><h4>Enfoque Fear-Free</h4><p>Ambientes libres de estrés para cada consulta.</p></div>
+                    <div class="pillar-card"><i class="fas fa-microscope"></i><h4>Diagnóstico de Élite</h4><p>Resultados críticos en menos de 30 minutos.</p></div>
+                    <div class="pillar-card"><i class="fas fa-gem"></i><h4>Atención Exclusiva</h4><p>Tiempos de consulta extendidos y personalizados.</p></div>
+                    <div class="pillar-card"><i class="fas fa-shield-dog"></i><h4>Seguridad & Bienestar</h4><p>Monitoreo constante y bioseguridad hospitalaria.</p></div>
+                </div>
+            </div>
+        </section>
+
+        <section id="servicios" class="full-section services-section">
+            <div class="section-intro">
+                <span class="badge-pastel" style="color: #ffd1dc; background: #fff5f7;">PORTAFOLIO MÉDICO</span>
+                <h2 style="margin-top: 1rem;">Servicios de Alta Gama_</h2>
+                <p>Medicina preventiva e intervenciones de alta complejidad con estándares internacionales.</p>
+            </div>
+            <div class="services-master-grid">
+                <div class="s-card"><i class="fas fa-microscope"></i> <h4>Laboratorio Clínico</h4> <p>Analíticas completas con tecnología automatizada.</p></div>
+                <div class="s-card"><i class="fas fa-spa"></i> <h4>Grooming & Spa</h4> <p>Estética profesional y ozonoterapia de lujo.</p></div>
+                <div class="s-card"><i class="fas fa-graduation-cap"></i> <h4>Etología Clínica</h4> <p>Asesoría especializada en comportamiento animal.</p></div>
+                <div class="s-card"><i class="fas fa-apple-whole"></i> <h4>Nutrición Natural</h4> <p>Planes dietéticos personalizados y nutrición clínica.</p></div>
+                <div class="s-card"><i class="fas fa-stethoscope"></i> <h4>Cirugía General</h4> <p>Quirófano estéril con anestesia inhalatoria avanzada.</p></div>
+                <div class="s-card"><i class="fas fa-tooth"></i> <h4>Odontología</h4> <p>Limpieza ultrasónica para la prevención cardíaca.</p></div>
+                <div class="s-card"><i class="fas fa-ambulance"></i> <h4>Urgencias 24h</h4> <p>Especialistas en cuidados críticos disponibles siempre.</p></div>
+                <div class="s-card"><i class="fas fa-hand-holding-medical"></i> <h4>Fisioterapia</h4> <p>Rehabilitación motora con láser terapéutico.</p></div>
+                <div class="s-card"><i class="fas fa-virus-slash"></i> <h4>Dermatología</h4> <p>Tratamientos para alergias y problemas complejos de piel.</p></div>
+            </div>
+        </section>
+
+        <section id="galeria" class="full-section gallery-section">
+            <div class="section-intro">
+                <h2>Vivi Pet Showcase_</h2>
+                <p>Capturando momentos de salud y felicidad en nuestras instalaciones.</p>
+            </div>
+            <div class="gallery-grid">
+                <div class="g-item"><img src="https://images.unsplash.com/photo-1583511655857-d19b40a7a54e?auto=format&fit=crop&w=500&q=80" alt="Paciente"></div>
+                <div class="g-item"><img src="https://images.unsplash.com/photo-1537151608828-ea2b11777ee8?auto=format&fit=crop&w=500&q=80" alt="Paciente"></div>
+                <div class="g-item"><img src="https://images.unsplash.com/photo-1535268647677-300dbf3d78d1?auto=format&fit=crop&w=500&q=80" alt="Paciente"></div>
+                <div class="g-item"><img src="https://images.unsplash.com/photo-1601758228041-f3b2795255f1?auto=format&fit=crop&w=500&q=80" alt="Paciente"></div>
+                <div class="g-item"><img src="https://images.unsplash.com/photo-1574158622682-e40e69881006?auto=format&fit=crop&w=500&q=80" alt="Paciente"></div>
+                <div class="g-item"><img src="https://images.unsplash.com/photo-1548199973-03cce0bbc87b?auto=format&fit=crop&w=500&q=80" alt="Paciente"></div>
+                <div class="g-item"><img src="https://images.unsplash.com/photo-1516734212186-a967f81ad0d7?auto=format&fit=crop&w=500&q=80" alt="Paciente"></div>
+                <div class="g-item"><img src="https://images.unsplash.com/photo-1544568100-847a948585b9?auto=format&fit=crop&w=500&q=80" alt="Paciente"></div>
+            </div>
+        </section>
+
+        <section id="biografia" class="full-section trayectoria-visual">
+            <div class="about-container">
+                <div class="about-img-frame">
+                    <img src="https://i.ibb.co/VYHZDGr1/Whats-App-Image-2026-01-30-at-9-13-04-PM.jpg" alt="Viviana Morales">
+                </div>
+                <div class="about-text">
+                    <span class="badge-pastel" style="background:var(--pastel-pink); color:white;">LIDERAZGO & ÉTICA</span>
+                    <h2 style="margin-top:1rem;">Viviana Morales</h2>
+                    <div class="subtitle-line"></div>
+                    <div class="biografia-contenido">
+                        <p style="font-size: 1.1rem; line-height: 1.8; color: #666; margin-bottom: 1.5rem;">
+                            La <strong>Sra. Viviana Morales</strong> ha consolidado Vivi Pet como el primer centro veterinario boutique, basando su éxito en tres pilares: ciencia, ética y amor incondicional.
+                        </p>
+                        <p style="font-size: 1.1rem; line-height: 1.8; color: #666;">
+                            Su trayectoria destaca por una <strong>gestión impecable</strong> en el bienestar animal, asegurando que cada protocolo médico sea aplicado con la mayor calidez humana posible y bajo una dirección estratégica de excelencia.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contacto" class="full-section contact-pastel">
+            <div class="contact-layout">
+                <div class="contact-info-panel">
+                    <h2 style="font-family: 'Cormorant Garamond', serif; font-size: 2.5rem;">Centro de Atención_</h2>
+                    <p style="margin: 1rem 0;">Estamos ubicados en el corazón de Guayaquil, listos para recibir a su familia.</p>
+                    
+                    <div class="urgent-card-pastel">
+                        <i class="fas fa-heartbeat"></i>
+                        <div>
+                            <h4 style="font-size: 0.8rem; letter-spacing: 1px;">EMERGENCIAS 24/7</h4>
+                            <p style="font-size: 1.1rem;">Llamada crítica: <strong>+593 95 954 7791</strong></p>
+                        </div>
+                    </div>
+
+                    <div class="social-links-pastel" style="display: flex; flex-direction: column; gap: 15px;">
+                        <p><i class="fas fa-map-marker-alt" style="color: var(--pastel-pink); margin-right: 10px;"></i> <a href="https://share.google/RAHouHdr7a3uYqbqG" target="_blank" style="color:inherit; text-decoration: underline;">Ver Ubicación en Google Maps</a></p>
+                        <a href="https://www.instagram.com/vivi_move28?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" target="_blank" style="text-decoration: none; color: #666;"><i class="fab fa-instagram" style="margin-right: 10px;"></i> @vivi_move28</a>
+                        <a href="https://wa.me/593959547791" target="_blank" style="text-decoration: none; color: #666;"><i class="fab fa-whatsapp" style="margin-right: 10px;"></i> Agendar Cita Personalizada</a>
+                    </div>
+                </div>
+
+                <div class="contact-form-panel-pastel">
+                    <h3 style="margin-bottom: 2rem; font-family: 'Cormorant Garamond', serif; font-size: 1.8rem;">Consulta Personalizada</h3>
+                    <form id="viviForm">
+                        <div class="form-grid">
+                            <input type="text" placeholder="Tu Nombre" required>
+                            <input type="text" placeholder="Tu Mascota" required>
+                        </div>
+                        <input type="email" placeholder="Email de Contacto" required>
+                        <textarea placeholder="¿Cómo podemos ayudarles hoy? (Describa síntomas o servicio de interés)" rows="5"></textarea>
+                        <button type="submit" class="btn-send-pastel">ENVIAR SOLICITUD DE TURNO</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer-pastel">
+        <div class="footer-grid">
+            <div class="f-col">
+                <div class="vp-symbol" style="display: inline-block; margin-bottom: 1rem;">VP</div>
+                <p style="font-size: 0.9rem; color: #888;">Cuidado boutique, medicina de élite y spa para las mascotas más amadas de la ciudad.</p>
+            </div>
+            <div class="f-col">
+                <h4>ACCESOS</h4>
+                <a onclick="showSection('home')">Inicio</a>
+                <a onclick="showSection('servicios')">Servicios</a>
+                <a onclick="showSection('biografia')">Trayectoria</a>
+                <a onclick="showSection('contacto')">Contacto</a>
+            </div>
+            <div class="f-col">
+                <h4>SÍGUENOS</h4>
+                <a href="https://wa.me/593959547791" target="_blank"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+                <a href="https://www.instagram.com/vivi_move28?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" target="_blank"><i class="fab fa-instagram"></i> Instagram</a>
+                <a href="https://www.facebook.com/vivi.morales.9041083" target="_blank"><i class="fab fa-facebook"></i> Facebook</a>
+            </div>
+            <div class="f-col">
+                <h4>VISÍTANOS</h4>
+                <p style="font-size: 0.9rem; color: #888;">Guayaquil, Ecuador.</p>
+                <p style="font-size: 0.9rem; color: #888;">Lunes a Domingo</p>
+                <p style="font-size: 0.8rem; color: var(--pastel-pink); font-weight: 700; margin-top: 10px;">HOSPITALIZACIÓN 24 HORAS</p>
+            </div>
+        </div>
+        <div class="f-bottom">© 2026 VIVI PET | DISEÑO ESTRATÉGICO POR VIVIANA MORALES</div>
+    </footer>
+
+    <script>
+        function showSection(id) {
+            document.querySelectorAll('.full-section').forEach(sec => {
+                sec.classList.remove('active');
+            });
+            const target = document.getElementById(id);
+            if(target) {
+                target.classList.add('active');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        }
+
+        document.getElementById('viviForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Gracias por contactar con Vivi Pet. Nos comunicaremos con usted a la brevedad para confirmar su turno.');
+            this.reset();
+        });
+    </script>
+</body>
+</html>
+    <script  src="./script.js"></script>
+
+  </body>
+  
+</html>
